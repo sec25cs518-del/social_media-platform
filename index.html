@@ -3,267 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connect - Social Media</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f0f2f5;
-            color: #222;
-        }
-
-        header {
-            background: #1877f2;
-            color: white;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h1 {
-            font-size: 26px;
-        }
-
-        header input {
-            padding: 10px;
-            border: none;
-            border-radius: 20px;
-            width: 220px;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: 30px auto;
-            padding: 10px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px #ddd;
-        }
-
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-
-        .avatar {
-            background: #1877f2;
-            color: white;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            font-weight: bold;
-        }
-
-        textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            resize: vertical;
-        }
-
-        button {
-            background: #1877f2;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
-        button:hover {
-            background: #095bc5;
-        }
-
-        .post-content {
-            margin: 15px 0;
-            line-height: 1.6;
-        }
-
-        .actions {
-            border-top: 1px solid #eee;
-            padding-top: 12px;
-        }
-
-        .actions button {
-            background: #e7f0ff;
-            color: #1877f2;
-            margin-right: 8px;
-        }
-
-        .actions button:hover {
-            background: #d4e5ff;
-        }
-
-        .comment-input {
-            margin-top: 12px;
-        }
-
-        .comments {
-            margin-top: 10px;
-            font-size: 14px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #777;
-        }
-    </style>
+    <title>Connectly - Social Media</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-    <h1>Connect 🌐</h1>
-    <input type="text" placeholder="Search...">
-</header>
+<div class="app">
 
-<main class="container">
+    <aside class="sidebar">
+        <h2>Connectly<span>.</span></h2>
 
-    <section class="card">
-        <h2>Create a Post ✨</h2>
-        <br>
-        <textarea id="postInput" rows="3"
-            placeholder="What's on your mind?"></textarea>
-        <button onclick="createPost()">Share Post</button>
-    </section>
+        <div class="my-profile">
+            <div class="avatar">B</div>
+            <h3>Bhavashree</h3>
+            <p>@bhava.creates</p>
+        </div>
 
-    <section id="feed">
+        <nav>
+            <button onclick="showFeed('home')">🏠 Home</button>
+            <button onclick="showFeed('explore')">🔍 Explore</button>
+            <button onclick="showFeed('saved')">🔖 Saved Posts</button>
+            <button onclick="showFeed('profile')">👤 My Profile</button>
+        </nav>
 
-        <article class="card">
-            <div class="profile">
-                <div class="avatar">A</div>
-                <div>
-                    <h3>Alex Johnson</h3>
-                    <small>Just now</small>
-                </div>
+        <div class="daily-prompt">
+            <h3>✨ Daily Inspiration</h3>
+            <p>Share one small thing that made you happy today!</p>
+            <button onclick="usePrompt()">Use Prompt</button>
+        </div>
+
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Change Theme</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <p class="subtitle">YOUR CREATIVE COMMUNITY</p>
+                <h1>Welcome to Connectly 👋</h1>
             </div>
 
-            <p class="post-content">
-                Welcome to Connect! A place to share your thoughts,
-                connect with people and discover new ideas. 💙
-            </p>
+            <input type="text" id="search"
+                placeholder="Search posts or people..."
+                oninput="searchPosts()">
+        </header>
 
-            <div class="actions">
-                <button onclick="likePost(this)">♡ Like 0</button>
-                <button onclick="focusComment(this)">Comment</button>
-                <input class="comment-input"
-                    placeholder="Write a comment..."
-                    onkeydown="addComment(event, this)">
-                <div class="comments"></div>
+        <section class="composer">
+            <h2>What's on your mind? 💭</h2>
+
+            <textarea id="postInput"
+                maxlength="400"
+                placeholder="Share your thoughts, ideas or creativity..."></textarea>
+
+            <div class="composer-bottom">
+                <select id="mood">
+                    <option>✨ Inspired</option>
+                    <option>🎨 Creative</option>
+                    <option>🌱 Growing</option>
+                    <option>😊 Happy</option>
+                    <option>📚 Learning</option>
+                </select>
+
+                <span id="charCount">0/400</span>
+
+                <button onclick="addPost()">＋ Publish Post</button>
             </div>
-        </article>
+        </section>
 
-    </section>
+        <section class="feed-section">
+            <div class="feed-heading">
+                <h2 id="feedTitle">Community Feed</h2>
 
-</main>
+                <select id="sort" onchange="renderPosts()">
+                    <option value="recent">Most Recent</option>
+                    <option value="popular">Most Liked</option>
+                </select>
+            </div>
 
-<footer>
-    <p>© 2026 Connect Social Media | Created with HTML, CSS & JavaScript</p>
-</footer>
+            <div id="posts"></div>
+        </section>
 
-<script>
-    function createPost() {
-        const input = document.getElementById("postInput");
-        const message = input.value.trim();
+    </main>
 
-        if (message === "") {
-            alert("Please write something first!");
-            return;
-        }
+    <aside class="right-sidebar">
 
-        const post = document.createElement("article");
-        post.className = "card";
+        <div class="right-card profile-card">
+            <div class="cover"></div>
+            <div class="avatar large">B</div>
+            <h3>Bhavashree B</h3>
+            <p>@bhava.creates</p>
+            <p>CSE Student | Learning | Creating 🌱</p>
 
-        const profile = document.createElement("div");
-        profile.className = "profile";
+            <div class="stats">
+                <div><strong id="postCount">0</strong><span>Posts</span></div>
+                <div><strong id="followerCount">128</strong><span>Followers</span></div>
+                <div><strong id="followingCount">64</strong><span>Following</span></div>
+            </div>
+        </div>
 
-        const avatar = document.createElement("div");
-        avatar.className = "avatar";
-        avatar.textContent = "Y";
+        <div class="right-card">
+            <h3>🔥 Trending Topics</h3>
+            <div id="trending"></div>
+        </div>
 
-        const name = document.createElement("h3");
-        name.textContent = "Your Post";
+        <div class="right-card">
+            <h3>💜 People to Follow</h3>
+            <div id="people"></div>
+        </div>
 
-        profile.append(avatar, name);
+    </aside>
 
-        const content = document.createElement("p");
-        content.className = "post-content";
-        content.textContent = message;
+</div>
 
-        const actions = document.createElement("div");
-        actions.className = "actions";
+<div id="toast"></div>
 
-        const like = document.createElement("button");
-        like.textContent = "♡ Like 0";
-        like.onclick = function () {
-            likePost(like);
-        };
-
-        const commentButton = document.createElement("button");
-        commentButton.textContent = "Comment";
-        commentButton.onclick = function () {
-            focusComment(commentButton);
-        };
-
-        const commentInput = document.createElement("input");
-        commentInput.className = "comment-input";
-        commentInput.placeholder = "Write a comment...";
-        commentInput.onkeydown = function (event) {
-            addComment(event, commentInput);
-        };
-
-        const comments = document.createElement("div");
-        comments.className = "comments";
-
-        actions.append(like, commentButton, commentInput, comments);
-        post.append(profile, content, actions);
-
-        document.getElementById("feed").prepend(post);
-        input.value = "";
-    }
-
-    function likePost(button) {
-        let count = Number(button.dataset.count || 0);
-        count++;
-        button.dataset.count = count;
-        button.textContent = "♥ Liked " + count;
-    }
-
-    function focusComment(button) {
-        button.parentElement.querySelector(".comment-input").focus();
-    }
-
-    function addComment(event, input) {
-        if (event.key === "Enter" && input.value.trim() !== "") {
-            const comment = document.createElement("p");
-            comment.textContent = "💬 " + input.value.trim();
-
-            input.parentElement.querySelector(".comments")
-                .appendChild(comment);
-
-            input.value = "";
-        }
-    }
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
